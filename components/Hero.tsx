@@ -13,6 +13,7 @@ const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export function Hero() {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const pinRef = useRef<HTMLDivElement>(null);
   const imageWrapRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -115,7 +116,7 @@ export function Hero() {
         <div ref={imageWrapRef} className="absolute inset-0">
           <div ref={imageRef} className="absolute inset-0 h-full w-full will-change-transform">
             <Image
-              src="/images/model-creation-hero.webp"
+              src={`${basePath}/images/model-creation-hero.webp`}
               alt="Mannequin portant une pièce nrastyle"
               fill
               priority
