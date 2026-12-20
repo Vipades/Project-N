@@ -35,7 +35,7 @@ export function Hero() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = gsap.context(() => {
-      // Intro reveal on load (premium, restrained).
+      // Intro reveal on load.
       if (!reduceMotion) {
         const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
         intro.fromTo(
@@ -58,48 +58,32 @@ export function Hero() {
         );
       }
 
-      // Scroll-driven hero transition.
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "+=120%",
-          scrub: 0.8,
-          pin: true,
-          pinSpacing: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      tl.to(
-        image,
-        {
-          scale: 1.06,
-          yPercent: 4,
+      // Parallax/Fade-out as the rest of the site scrolls over the sticky hero.
+      if (!reduceMotion) {
+        gsap.to(image, {
+          yPercent: 15,
+          scale: 1.05,
           ease: "none",
-        },
-        0,
-      );
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
 
-      tl.to(
-        imageWrap,
-        {
-          opacity: 0.72,
-          ease: "none",
-        },
-        0,
-      );
-
-      tl.to(
-        content,
-        {
-          yPercent: -18,
+        gsap.to(content, {
+          yPercent: -20,
           opacity: 0,
-          ease: "power1.in",
-        },
-        0.05,
-      );
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "40% top",
+            scrub: true,
+          },
+        });
+      }
     }, section);
 
     return () => {
@@ -108,10 +92,10 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="home-hero" aria-label="Introduction" className="bg-ink">
+    <section id="home-hero" aria-label="Introduction" className="relative z-10 h-[100svh] bg-ink">
       <div
         ref={pinRef}
-        className="relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-ink text-bone"
+        className="sticky top-0 h-[100svh] min-h-[620px] w-full overflow-hidden text-bone"
       >
         <div ref={imageWrapRef} className="absolute inset-0">
           <div ref={imageRef} className="absolute inset-0 h-full w-full will-change-transform">

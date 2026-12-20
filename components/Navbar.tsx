@@ -95,16 +95,16 @@ export function Navbar() {
       return;
     }
 
-    const hero = document.getElementById("home-hero");
-    if (!hero) {
+    const content = document.getElementById("home-content");
+    if (!content) {
       setPastHero(window.scrollY > window.innerHeight);
       return;
     }
 
     const update = () => {
-      const rect = hero.getBoundingClientRect();
-      // Show navbar only after the hero section is fully scrolled past.
-      setPastHero(rect.bottom <= 0);
+      const rect = content.getBoundingClientRect();
+      // Show navbar as soon as the main content reaches the top.
+      setPastHero(rect.top <= 0);
     };
 
     update();
@@ -164,7 +164,7 @@ export function Navbar() {
       ].join(" ")}
     >
       <div className={`border-b backdrop-blur-md transition-colors duration-500 ${t.bar}`}>
-        <div className="mx-auto flex h-[54px] max-w-[1400px] items-center justify-between px-5 md:px-8">
+        <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between px-5 md:px-8">
           <button
             type="button"
             aria-label="Ouvrir le menu"
@@ -178,7 +178,7 @@ export function Navbar() {
 
           <Link href="/" className="group flex items-center" aria-label="nrastyle, accueil">
             <Wordmark
-              className={`text-[1.9rem] leading-none transition-colors duration-500 group-hover:opacity-70 md:text-[2.55rem] ${t.text}`}
+              className={`text-[2.5rem] leading-none transition-colors duration-500 group-hover:opacity-70 md:text-[3.3rem] ${t.text}`}
             />
           </Link>
 

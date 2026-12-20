@@ -57,9 +57,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <HomeReveals />
+      <div id="home-content" className="relative z-20 bg-bone">
+        <HomeReveals />
 
-      {categories.map((category, index) => {
+        {categories.map((category, index) => {
         const theme = sectionThemes[category.name];
         return (
           <section
@@ -164,6 +165,7 @@ export default function HomePage() {
       </section>
 
       <Newsletter />
+      </div>
     </>
   );
 }
